@@ -20,6 +20,5 @@
     "@forge/resolver": "^2.0.2",
     "react": "^18.2.0"
   },
-  "type": "module",
   "description": "Unknot \u2014 blocker intelligence for Jira, built on Atlassian Forge with Teamwork Graph"
 }

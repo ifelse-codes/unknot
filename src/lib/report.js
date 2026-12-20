@@ -14,7 +14,7 @@ import {
   adfMention,
   siteUrlFromContext,
 } from './jira.js';
-import { normaliseIssue, analyseProject, analyseIssue, isOpen } from './analysis.js';
+import { normaliseIssue, analyseProject, analyseIssue, isOpen } from './analysis.mjs';
 import { getUserTeams, getTeamMembers, getTeamGoalLinks, isTwgUnavailable } from './twg.js';
 
 const REPORT_TTL_MS = 90 * 1000;

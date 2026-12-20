@@ -63,7 +63,7 @@ automatic guard that comments on an issue the moment a new link closes a loop.
 
 ```
 Jira issue links ──► src/lib/jira.js ─┐
-                                      ├─► src/lib/report.js ──► src/lib/analysis.js (pure graph analysis)
+                                      ├─► src/lib/report.js ──► src/lib/analysis.mjs (pure graph analysis)
 Teamwork Graph ───► src/lib/twg.js ───┘            │
                                                    ├─► project page UI (src/frontend/index.jsx)
                                                    ├─► issue panel UI (src/frontend/issue-panel.jsx)
@@ -71,7 +71,7 @@ Teamwork Graph ───► src/lib/twg.js ───┘            │
                                                    └─► link trigger (src/triggers.js)
 ```
 
-- **`src/lib/analysis.js`** — pure, dependency-free graph analysis: Tarjan strongly connected components (deadlocks), open-only condensation DAG (longest wait chains), transitive reachability (single points of blockage / leverage), stale links, unassigned blockers, idle blocked work, and the per-issue view. Unit-tested offline.
+- **`src/lib/analysis.mjs`** — pure, dependency-free graph analysis: Tarjan strongly connected components (deadlocks), open-only condensation DAG (longest wait chains), transitive reachability (single points of blockage / leverage), stale links, unassigned blockers, idle blocked work, and the per-issue view. Unit-tested offline.
 - **`src/lib/jira.js`** — Jira REST helpers (`search/jql` with cursor pagination, project lookup by key or name, issue fetch with bounded concurrency, ADF builders, comment posting).
 - **`src/lib/twg.js`** — Teamwork Graph client with KVS caching and graceful degradation.
 - **`src/lib/report.js`** — builds the project/issue report JSON used by every surface and runs the write actions (nudge, chain brief, deadlock brief).

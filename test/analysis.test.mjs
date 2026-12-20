@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { normaliseIssue, buildGraph, analyseProject, analyseIssue, stronglyConnected } from '../src/lib/analysis.js';
+import { normaliseIssue, buildGraph, analyseProject, analyseIssue, stronglyConnected } from '../src/lib/analysis.mjs';
 
 const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url)));
 const siteUrl = 'https://example.atlassian.net';
