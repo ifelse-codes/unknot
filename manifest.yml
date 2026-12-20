@@ -1,0 +1,164 @@
+modules:
+  jira:projectPage:
+    - key: unknot-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Unknot
+  jira:issuePanel:
+    - key: unknot-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Unknot blockers
+      icon: resource:icon;icon.svg
+  rovo:agent:
+    - key: unknot-agent
+      name: Unknot
+      description: Finds what blocks Jira delivery and who to nudge.
+      icon: resource:agent-resources;icon.svg
+      prompt: resource:agent-resources;agent-prompt.md
+      conversationStarters:
+        - What's blocking the Mobile Dev project?
+        - Why is MOBL-43 stuck?
+        - Find circular waits in my project
+        - Nudge the owner of the blocker on MOBL-43
+      actions:
+        - get-project-knots
+        - get-issue-blockers
+        - nudge-blocker
+        - my-blocked-work
+      skills:
+        - unblock-triage
+  action:
+    - key: get-project-knots
+      name: Get project blocker report
+      function: getProjectKnots
+      actionVerb: GET
+      description: >-
+        Returns a project's blocker report: circular waits, wait chains, single points of blockage,
+        stale links, unassigned blockers, plus Teamwork Graph teams and goals.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key such as MOBL.
+        projectName:
+          title: Project name
+          type: string
+          required: false
+          description: Project name as the user said it, e.g. Mobile Dev.
+    - key: get-issue-blockers
+      name: Get issue blockers
+      function: getIssueBlockers
+      actionVerb: GET
+      description: >-
+        Explains what blocks one Jira issue, what it blocks downstream, whether it sits in a circular
+        wait, its wait chain, and the connected Teamwork Graph teams and goals.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key such as MOBL-43 (defaults to the open issue in context).
+    - key: nudge-blocker
+      name: Nudge blocker owner
+      function: nudgeBlockerAction
+      actionVerb: UPDATE
+      description: >-
+        Posts a Jira comment on the open blocker holding up an issue, mentioning its owner and asking
+        for an ETA. Only use when the user asks to nudge or confirms.
+      inputs:
+        issueKey:
+          title: Blocked issue key
+          type: string
+          required: true
+          description: The blocked issue whose blocker should be nudged, e.g. MOBL-43.
+        blockerKey:
+          title: Blocker issue key
+          type: string
+          required: false
+          description: Optional specific blocker to nudge, e.g. MOBL-40.
+    - key: my-blocked-work
+      name: My blocked work
+      function: myBlockedWork
+      actionVerb: GET
+      description: >-
+        Lists the signed-in user's assigned work items from Teamwork Graph that are waiting on open
+        blockers, naming each blocker and its owner.
+      inputs:
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Optional free-text note.
+  rovo:mcp:
+    - key: unknot-mcp
+      name: Unknot blocker tools
+      tools:
+        - get-project-knots
+        - get-issue-blockers
+        - nudge-blocker
+        - my-blocked-work
+  rovo:skill:
+    - key: unblock-triage
+      source:
+        dir: skills/unblock-triage
+      dependencies:
+        tools:
+          - get-project-knots
+          - get-issue-blockers
+          - nudge-blocker
+          - my-blocked-work
+  trigger:
+    - key: unknot-issuelink-created
+      function: onIssueLinkCreated
+      events:
+        - avi:jira:created:issuelink
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getProjectKnots
+      handler: index.getProjectKnots
+    - key: getIssueBlockers
+      handler: index.getIssueBlockers
+    - key: nudgeBlockerAction
+      handler: index.nudgeBlockerAction
+    - key: myBlockedWork
+      handler: index.myBlockedWork
+    - key: onIssueLinkCreated
+      handler: index.onIssueLinkCreated
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+  - key: icon
+    path: static
+  - key: agent-resources
+    path: agent-resources
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:graph:issue:jira
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:goal:atlassian
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/e6ef6b3d-6f5d-4d83-a196-87401c30d905
+  rovo:
+    tag: unknot
+    description: "Find what blocks delivery: wait chains, circular waits, stale links"
+    keywords:
+      - blockers
+      - dependencies
+      - deadlock
+      - unblock
