@@ -8,8 +8,11 @@ single points of blockage, stale and unassigned blockers), and enriches them wit
 from Atlassian Teamwork Graph** so you know exactly who to nudge and why it matters.
 
 - **App ID:** `ari:cloud:ecosystem::app/e6ef6b3d-6f5d-4d83-a196-87401c30d905`
+- **Demo video (3:20):** https://youtu.be/-4qJ96ONeIA
+- **Install link:** https://ifelse-codes.github.io/unknot/install.html (short redirect to the Atlassian installation page)
+- **Devpost:** https://devpost.com/software/unknot
 - **Category:** Apps for Software Teams
-- **Bonus prizes:** Best Agents (Rovo), Best app with Atlassian MCP, Best apps with Teamwork Graph integration, Best Marketplace published app
+- **Bonus prize submitted:** Best app with Atlassian MCP (the app also implements Rovo agent/skill, Teamwork Graph integration and is shareable via installation link)
 - **Runs on Atlassian:** eligible (no external egress, Forge-hosted functions and storage only)
 
 ---
